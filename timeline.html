@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Timeline of Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,#0b0014,#000);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:30px 20px 10px;
+}
+
+.header h1{
+  font-size:28px;
+  letter-spacing:1px;
+}
+
+.header p{
+  font-size:14px;
+  opacity:0.75;
+  margin-top:6px;
+}
+
+/* TIMELINE */
+.timeline{
+  position:relative;
+  max-width:480px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* CENTER LINE */
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:4px;
+  height:100%;
+  background:linear-gradient(180deg,#ff0080,#7928ca);
+  box-shadow:0 0 25px rgba(255,0,150,0.6);
+}
+
+/* ITEM */
+.item{
+  position:relative;
+  margin:55px 0;
+  width:100%;
+  display:flex;
+}
+
+.item.left{ justify-content:flex-start; }
+.item.right{ justify-content:flex-end; }
+
+/* DOT */
+.dot{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:18px;
+  height:18px;
+  background:#ff0080;
+  border-radius:50%;
+  box-shadow:0 0 20px rgba(255,0,150,0.9);
+  z-index:2;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(8px);
+  padding:16px;
+  border-radius:18px;
+  width:85%;
+  max-width:300px;
+  box-shadow:0 0 30px rgba(255,0,150,0.25);
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.8s ease;
+}
+
+/* IMAGE BOX DEFAULT */
+.image-box{
+  position:relative;
+  width:100%;
+  height:150px;
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:10px;
+  box-shadow:0 0 18px rgba(255,0,150,0.4);
+}
+
+.image-box img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.image-box img.active{
+  opacity:1;
+}
+
+/* IMAGE BOX AUTO */
+.image-box.auto{
+  height:auto;
+  padding:10px;
+}
+
+.image-box.auto img{
+  position:relative;
+  width:100%;
+  height:auto;
+  max-height:420px;
+  object-fit:contain;
+  opacity:1;
+}
+
+/* TEXT */
+.card h3{
+  font-size:16px;
+  margin-bottom:6px;
+  color:#ff9ad5;
+}
+
+.card p{
+  font-size:14px;
+  line-height:1.4;
+  opacity:0.9;
+}
+
+/* SHOW */
+.item.show .card{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  gap:14px;
+  padding:30px 20px;
+  max-width:480px;
+  margin:0 auto;
+}
+
+button{
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff0080,#7928ca);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+@media(max-width:480px){
+  .card{width:90%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>💫 Timeline of Us</h1>
+  <p>Every moment that made us… us</p>
+</div>
+
+<div class="timeline">
+
+  <!-- FIRST MEET -->
+  <div class="item left">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box slideshow">
+        <img src="meet1.jpg" class="active">
+        <img src="meet2.jpg">
+      </div>
+      <h3>First Meet</h3>
+      <p>A normal day that quietly became unforgettable.</p>
+    </div>
+  </div>
+
+  <!-- FIRST PHOTO -->
+  <div class="item right">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box">
+        <img src="photo.jpg" class="active">
+      </div>
+      <h3>The First Photo</h3>
+      <p>Two strangers, one moment frozen forever.</p>
+    </div>
+  </div>
+
+  <!-- FIRST CHAT -->
+  <div class="item left">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="chat.jpg">
+      </div>
+      <h3>First Conversation</h3>
+      <p>Simple words, deep connection.</p>
+    </div>
+  </div>
+
+  <!-- PROPOSAL -->
+  <div class="item right">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="proposal.jpg">
+      </div>
+      <h3>24 December 2022</h3>
+      <p>The day our hearts chose each other.</p>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="item left">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box slideshow">
+        <img src="letter1.jpg" class="active">
+        <img src="letter2.jpg">
+      </div>
+      <h3>The Letter</h3>
+      <p>When words travelled through paper, not phones.</p>
+    </div>
+  </div>
+
+  <!-- BIRTHDAY -->
+  <div class="item right">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="birthday.jpg">
+      </div>
+      <h3>First Birthday Gift</h3>
+      <p>A small gift, carrying big love.</p>
+    </div>
+  </div>
+
+  <!-- AFTER LONG DAYS -->
+  <div class="item left">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="meet_after_long.jpg">
+      </div>
+      <h3>After Long Days, We Met</h3>
+      <p>Waiting ended, hugs spoke everything.</p>
+    </div>
+  </div>
+
+  <!-- MOVIE -->
+  <div class="item right">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="movie.jpg">
+      </div>
+      <h3>First Movie Together</h3>
+      <p>One screen, countless emotions.</p>
+    </div>
+  </div>
+
+  <!-- BUS -->
+  <div class="item left">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="bus.jpg">
+      </div>
+      <h3>First Bus Travel</h3>
+      <p>Window seats, shared dreams.</p>
+    </div>
+  </div>
+
+  <!-- TATTOO -->
+  <div class="item right">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="initial_tattoo.jpg">
+      </div>
+      <h3>First Initial Tattoo</h3>
+      <p>Inked not on skin, but on the soul.</p>
+    </div>
+  </div>
+
+  <!-- TODAY -->
+  <div class="item left">
+    <div class="dot"></div>
+    <div class="card">
+      <div class="image-box auto">
+        <img src="papa_tattoo.jpg">
+      </div>
+      <h3>Today – Her Name Tattoo</h3>
+      <p>“Papa” forever written in me.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="buttons">
+  <button onclick="location.href='gallery.html'">🖼 Gallery</button>
+  <button onclick="location.href='chat.html'">💬 Chats</button>
+</div>
+
+<script>
+const items=document.querySelectorAll(".item");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("show");
+  });
+},{threshold:0.3});
+items.forEach(i=>observer.observe(i));
+
+document.querySelectorAll(".slideshow").forEach(box=>{
+  const imgs=box.querySelectorAll("img");
+  let i=0;
+  setInterval(()=>{
+    imgs[i].classList.remove("active");
+    i=(i+1)%imgs.length;
+    imgs[i].classList.add("active");
+  },4000);
+});
+</script>
+
+</body>
+</html>

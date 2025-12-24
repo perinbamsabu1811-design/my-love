@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Our World</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(160deg, #12001f, #2b0040, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+      }
+
+      /* MAIN CONTAINER */
+      .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px 20px;
+        text-align: center;
+      }
+
+      /* TITLE */
+      h1 {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        opacity: 0.75;
+        margin-bottom: 35px;
+      }
+
+      /* BUTTON CARD */
+      .card {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        padding: 25px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 35px rgba(255, 0, 150, 0.25);
+        cursor: pointer;
+        transition: 0.35s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 0 55px rgba(255, 0, 180, 0.45);
+      }
+
+      /* ICON */
+      .icon {
+        font-size: 34px;
+        margin-bottom: 10px;
+      }
+
+      /* CARD TITLE */
+      .card h2 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+
+      /* DESCRIPTION */
+      .card p {
+        font-size: 14px;
+        opacity: 0.8;
+        line-height: 1.4;
+      }
+
+      /* HOME BUTTON */
+      .home-btn {
+        margin-top: 30px;
+        padding: 14px;
+        width: 100%;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #ff0080, #7928ca);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .home-btn:hover {
+        transform: scale(1.05);
+      }
+
+      /* MOBILE EXTRA COMFORT */
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 24px;
+        }
+        .card {
+          padding: 28px 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>❤️ Welcome to Our World</h1>
+      <div class="subtitle">
+        A place where our memories breathe, and our love lives forever.
+      </div>
+
+      <!-- CHAT -->
+      <div class="card" onclick="location.href='chat.html'">
+        <div class="icon">💬</div>
+        <h2>Our Chats</h2>
+        <p>
+          Every message, every laugh, every late-night talk that made us closer.
+        </p>
+      </div>
+
+      <!-- GALLERY -->
+      <div class="card" onclick="location.href='gallery.html'">
+        <div class="icon">🖼️</div>
+        <h2>Our Gallery</h2>
+        <p>Moments frozen in time, smiles that still make my heart race.</p>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="card" onclick="location.href='timeline.html'">
+        <div class="icon">🕰️</div>
+        <h2>Timeline of Us</h2>
+        <p>Every moment, every memory, every step that made us who we are.</p>
+      </div>
+
+      <!-- BACK HOME -->
+      <button class="home-btn" onclick="location.href='index.html'">
+        🏠 Back to the Gate of Love
+      </button>
+    </div>
+  </body>
+</html>

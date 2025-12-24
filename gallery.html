@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Memories 💙💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:system-ui, sans-serif;
+  background:radial-gradient(circle at top,#0a1a3a,#12002a,#000);
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(10,26,58,.95);
+  backdrop-filter:blur(12px);
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+header button{
+  background:none;
+  border:none;
+  color:#7dbbff;
+  font-size:18px;
+}
+header h2{
+  font-size:16px;
+  font-weight:600;
+}
+
+/* ===== PERFECT GRID ===== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  padding:18px;
+}
+
+@media(min-width:600px){
+  .gallery{grid-template-columns:repeat(3,1fr);}
+}
+@media(min-width:1000px){
+  .gallery{
+    grid-template-columns:repeat(4,1fr);
+    max-width:1200px;
+    margin:auto;
+  }
+}
+
+/* ===== MEMORY CARD ===== */
+.card{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  aspect-ratio:3/4;
+  background:#000;
+  box-shadow:0 0 30px rgba(165,105,189,.25);
+  animation:pulse 3.5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.02)}
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:blur(10px) brightness(.7);
+  transition:filter .6s ease;
+}
+
+/* OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.5px;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.2),
+    rgba(0,0,0,.6)
+  );
+  color:#fff;
+}
+
+/* ===== FULLSCREEN MAGIC ===== */
+.magic{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  flex-direction:column;
+  padding:20px;
+}
+
+.magic img{
+  max-width:90%;
+  max-height:70%;
+  border-radius:24px;
+  animation:heartbeat 6s ease-in-out infinite;
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+
+/* STORY TEXT */
+.story{
+  margin-top:20px;
+  font-size:15px;
+  line-height:1.6;
+  text-align:center;
+  max-width:500px;
+  min-height:70px;
+  animation:fadeStory 4s ease-in-out infinite;
+}
+@keyframes fadeStory{
+  0%,100%{opacity:0}
+  20%,80%{opacity:1}
+}
+
+/* CLOSE */
+.close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:26px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button onclick="location.href='index.html'">←</button>
+  <h2>Our Memories ✨</h2>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- MAGIC VIEW -->
+<div class="magic" id="magic">
+  <span class="close" onclick="closeMagic()">✕</span>
+  <img id="magicImg">
+  <div class="story" id="story"></div>
+</div>
+
+<script>
+const gallery = document.getElementById("gallery");
+const magic = document.getElementById("magic");
+const magicImg = document.getElementById("magicImg");
+const storyEl = document.getElementById("story");
+
+/* ❤️ LOVE STORIES (CHANGE TEXT HERE) */
+const stories = [
+  "That day… we didn’t know this moment would become forever 💙",
+  "Every smile here still lives in my heart 💜",
+  "This photo is proof that love chose us ✨",
+  "No matter where life takes us, this memory stays ❤️"
+];
+
+/* LOAD IMAGES */
+for(let i=1;i<=64;i++){
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const img = document.createElement("img");
+  img.src = `img${i}.jpg`;
+  img.onerror = ()=>card.remove();
+
+  const overlay = document.createElement("div");
+  overlay.className = "overlay";
+  overlay.innerHTML = "✨ Touch to see the magic ✨";
+
+  card.appendChild(img);
+  card.appendChild(overlay);
+
+  card.onclick = ()=>{
+    img.style.filter = "none";
+    openMagic(img.src);
+  };
+
+  gallery.appendChild(card);
+}
+
+/* MAGIC OPEN */
+let storyIndex = 0;
+function openMagic(src){
+  magicImg.src = src;
+  magic.style.display = "flex";
+  loopStory();
+}
+
+/* LOOP STORY */
+function loopStory(){
+  storyEl.textContent = stories[storyIndex];
+  storyIndex = (storyIndex + 1) % stories.length;
+  setTimeout(loopStory, 4000);
+}
+
+/* CLOSE */
+function closeMagic(){
+  magic.style.display = "none";
+}
+</script>
+
+</body>
+</html>
